@@ -1,0 +1,54 @@
+{
+	"Spacial_discretization":{
+		"x":{
+			"n_ele"		: 16,
+			"poly_order": 2
+		},
+		"y":{
+			"n_ele"		: 16,
+			"poly_order": 2
+		},
+		"z":{
+			"n_ele"		: 0,
+			"poly_order": 0
+		},
+		"point_type"	: "Gauss-Lobatto" 
+	},
+
+	"Time_integration":{
+		"scheme": "RK4",
+		"dt"    : 0.002,
+		"n_time_steps"	: 2500
+	},
+	"Convective_fluxes":{
+		"riemann_solver": "laxfriedrichs"
+	},
+	"Dissipative_fluxes":{
+		"scheme": "central"
+	},
+	"Postprocess":{
+		"Plot": {
+			"if_plot"	: true,
+			"num_nodes_plot" : 5,
+			"skip_num_steps_plot": 5
+		},
+		"Check_error":{
+			"if_check_error": false,
+			"ref_solution" 	: "analytic",
+			"analytic_sol"	: {
+				"u":"jnp.sin(2*jnp.pi*( x - t )) + 1.5"
+			}
+		}
+	},
+	"Output":{
+		"if_double_precision_compute": true,
+        "if_double_precision_output": true,
+		"Screen":{
+			"screen_print_interval_steps"	: 50
+		},
+		"Savesolution":{
+			"save_interval_steps"	: 0,
+			"save_gradients"	: false
+		}
+	}
+}

@@ -1,0 +1,80 @@
+{
+	"CaseInfo":{
+		"case_name"		:"2DDHIT",
+		"eq_name"		:"ns",
+		"n_dimension"	:2,
+		"n_eq"			:4,
+		"variables_list":"conservative",
+		"end_time"		:0.1	
+	},
+	"Spatio-temporal_Domain":{
+		"Time"		:[0, 0.5],
+		"Space"	:{
+			"x"		:[0.0,6.283185307179586],
+			"y"		:[0.0,6.283185307179586],
+			"z"		:[0.0,6.283185307179586]
+		}
+	},
+	"Boundary_condition":{
+		"rho" : {
+			"types":{
+				"left" 	:"periodic",
+				"right" :"periodic",
+				"front"	:"periodic",
+				"back"	:"periodic",
+				"bottom":"inactive",
+				"top"	:"inactive"
+			}
+		},
+		"rhou" : {
+			"types":{
+				"left" 	:"periodic",
+				"right" :"periodic",
+				"front"	:"periodic",
+				"back"	:"periodic",
+				"bottom":"inactive",
+				"top"	:"inactive"
+			}
+		},
+		"rhov" : {
+			"types":{
+				"left" 	:"periodic",
+				"right" :"periodic",
+				"front"	:"periodic",
+				"back"	:"periodic",
+				"bottom":"inactive",
+				"top"	:"inactive"
+			}
+		},
+		"rhoe" : {
+			"types":{
+				"left" 	:"periodic",
+				"right" :"periodic",
+				"front"	:"periodic",
+				"back"	:"periodic",
+				"bottom":"inactive",
+				"top"	:"inactive"
+			}
+		}
+	},
+	"Initial_condition":{
+		"rho"		: "file",
+		"rhou"		: "file",
+		"rhov"		: "file",
+		"rhoe"		: "file"
+	},
+	"Forcing_terms":{
+		"rho" 	: 0.0,
+		"rhou" 	: 0.0,
+		"rhov" 	: 0.0,
+		"rhoe" 	: 0.0  
+	},
+	"fluid_properties": {
+        "equation_of_state"		: 	"CaloricallyIdealGas",
+        "dynamic_viscosity"		: 	0.003897833,
+        "bulk_viscosity"		: 	"Stokes",
+        "prandtl_number"		: 	0.71,
+        "specific_heat_ratio"	: 	1.4,
+        "specific_gas_constant"	: 	1.0
+    }
+}

@@ -1,0 +1,68 @@
+{
+	"CaseInfo":{
+		"case_name"	      :"Isentropic_vortex",
+		"eq_name"	      :"euler",
+		"n_dimension"	  :2,
+		"n_eq"		      :3,
+		"variables_list"  :"primitive",
+		"end_time"	      :0.1	
+	},
+	"Spatio-temporal_Domain":{
+		"Time"		:[0, 0.5],
+		"Space"	:{
+			"x"		:[-10,10],
+			"y"		:[-5,5],
+			"z"		:[-1,1]
+		}
+	},
+	"Boundary_condition":{
+		"rho" : {
+			"types":{
+				"left" 	:"periodic",
+				"right" :"periodic",
+				"front"	:"periodic",
+				"back"	:"periodic",
+				"bottom":"inactive",
+				"top"	:"inactive"
+			}
+		},
+		"u" : {
+			"types":{
+				"left" 	:"periodic",
+				"right" :"periodic",
+				"front"	:"periodic",
+				"back"	:"periodic",
+				"bottom":"inactive",
+				"top"	:"inactive"
+			}
+		},
+		"v" : {
+			"types":{
+				"left" 	:"periodic",
+				"right" :"periodic",
+				"front"	:"periodic",
+				"back"	:"periodic",
+				"bottom":"inactive",
+				"top"	:"inactive"
+			}
+		}
+	},
+	"Initial_condition":{
+		"rho"	  : "lambda x, y: jnp.power(1.0-(0.4*0.5**2)/(8.0*jnp.pi**2)*jnp.exp(1.0 - (x**2 + y**2)),2.5)",
+		"u"	      : "lambda x, y: 1.0 - y/(2.0*jnp.pi)*jnp.exp((1.0 - (x**2 + y**2))/2.0)",
+		"v"	      : "lambda x, y: x/(2.0*jnp.pi)*jnp.exp((1.0 - (x**2 + y**2))/2.0)"
+	},
+	"Forcing_terms":{
+		"rho" 	: 0.0,
+		"rhou" 	: 0.0,
+		"rhov" 	: 0.0 
+	},
+	"fluid_properties": {
+        "equation_of_state": "CaloricallyIdealGas",
+        "dynamic_viscosity": 		0.0,
+        "bulk_viscosity": 			0.0,
+        "thermal_conductivity": 	0.0,
+        "specific_heat_ratio": 		1.4,
+        "specific_gas_constant": 	1.0
+    }
+}
